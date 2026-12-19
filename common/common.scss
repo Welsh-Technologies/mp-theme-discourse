@@ -97,8 +97,8 @@ $mp-font-sans:
 
 html,
 body {
-  background: $mp-silent-white;
-  color: $mp-ink;
+  background: var(--secondary);
+  color: var(--primary);
 }
 
 body {
@@ -119,7 +119,7 @@ h6,
 .title,
 .topic-title {
   font-family: $mp-font-sans;
-  color: $mp-ink;
+  color: var(--primary);
 }
 
 h1,
@@ -134,10 +134,10 @@ h3 {
 // ---------------------------------------------------------
 
 a {
-  color: $mp-copper-dark;
+  color: var(--tertiary);
 
   &:hover {
-    color: $mp-ink;
+    color: var(--primary);
   }
 }
 
@@ -146,8 +146,8 @@ a {
 // ---------------------------------------------------------
 
 .d-header {
-  background: $mp-silent-white;
-  border-bottom: 1px solid $mp-line;
+  background: var(--header_background);
+  border-bottom: 1px solid var(--highlight);
   box-shadow: none;
 }
 

@@ -19,6 +19,18 @@
       "danger": "8B3F36",
       "success": "5E675A",
       "love": "A56A43"
+    },
+    "Musica Pristina Dark": {
+      "primary": "E8E4DE",
+      "secondary": "1A1A1A",
+      "tertiary": "C99670",
+      "quaternary": "A56A43",
+      "header_background": "242424",
+      "header_primary": "E8E4DE",
+      "highlight": "45352B",
+      "danger": "D68B82",
+      "success": "A3B19C",
+      "love": "C99670"
     }
   }
 }
