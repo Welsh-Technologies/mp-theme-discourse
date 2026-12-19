@@ -1,22 +1,21 @@
 //
 // Musica Pristina — Input Panel
-// Discourse Theme v2
+// Discourse Theme v3
 //
-// Warm editorial design
-// Light and Dark Mode support
+// Editorial refinement.
+// Listening-room warmth.
+// One design language, two lighting conditions.
 //
 
 // ---------------------------------------------------------
-// Brand palette
+// Typography
 // ---------------------------------------------------------
 
-$mp-copper: #a56a43;
-$mp-copper-dark: #78482e;
-
-$mp-archive-green: #5e675a;
-$mp-green-dark: #41483e;
-
-$mp-font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+$mp-font-serif:
+  "Source Serif 4",
+  Georgia,
+  "Times New Roman",
+  serif;
 
 $mp-font-sans:
   "Inter",
@@ -26,7 +25,7 @@ $mp-font-sans:
   sans-serif;
 
 // ---------------------------------------------------------
-// Fonts
+// Font assets
 // ---------------------------------------------------------
 
 @font-face {
@@ -62,47 +61,122 @@ $mp-font-sans:
 }
 
 // ---------------------------------------------------------
-// Theme surface tokens
+// Design tokens
 //
-// Defaults are Light Mode.
-// Dark Mode overrides are applied through the
-// active Discourse palette.
+// All interface colors derive from the active Discourse
+// color palette.
+//
+// This avoids hardcoded light/dark selectors and allows
+// Discourse to manage palette switching.
 // ---------------------------------------------------------
 
 :root {
-  --mp-surface: #ffffff;
-  --mp-sidebar: #f0ece5;
-  --mp-border: #ddd8cf;
-  --mp-muted: #686761;
-  --mp-hover: #f3efe8;
-  --mp-active: #e5e9e2;
-  --mp-active-text: #41483e;
-  --mp-accent: #93603f;
-  --mp-accent-hover: #78482e;
-  --mp-shadow: rgba(26, 26, 26, 0.06);
+
+  // Typography
 
   --font-family: "Inter", sans-serif;
   --heading-font-family: "Inter", sans-serif;
-}
 
-// Dark palette overrides.
-//
-// Discourse adds the color scheme identifier to the
-// document. We also support the dark color-scheme
-// attribute used by Discourse installations.
+  // Surfaces
 
-html[data-color-scheme="dark"],
-html.dark {
-  --mp-surface: #292d29;
-  --mp-sidebar: #222522;
-  --mp-border: #424640;
-  --mp-muted: #b5b5ac;
-  --mp-hover: #343934;
-  --mp-active: #39443b;
-  --mp-active-text: #d4e0d0;
-  --mp-accent: #d0a17d;
-  --mp-accent-hover: #e2b896;
-  --mp-shadow: rgba(0, 0, 0, 0.18);
+  --mp-background: var(--secondary);
+
+  --mp-surface:
+    color-mix(
+      in srgb,
+      var(--secondary) 94%,
+      var(--primary)
+    );
+
+  --mp-surface-raised:
+    color-mix(
+      in srgb,
+      var(--secondary) 88%,
+      var(--primary)
+    );
+
+  --mp-sidebar:
+    color-mix(
+      in srgb,
+      var(--secondary) 92%,
+      var(--primary)
+    );
+
+  // Text
+
+  --mp-text: var(--primary);
+
+  --mp-text-secondary:
+    color-mix(
+      in srgb,
+      var(--primary) 76%,
+      var(--secondary)
+    );
+
+  --mp-text-muted:
+    color-mix(
+      in srgb,
+      var(--primary) 62%,
+      var(--secondary)
+    );
+
+  // Borders
+
+  --mp-border:
+    color-mix(
+      in srgb,
+      var(--primary) 18%,
+      var(--secondary)
+    );
+
+  --mp-border-soft:
+    color-mix(
+      in srgb,
+      var(--primary) 10%,
+      var(--secondary)
+    );
+
+  // Brand accents
+
+  --mp-accent: var(--tertiary);
+
+  --mp-accent-hover:
+    color-mix(
+      in srgb,
+      var(--tertiary) 78%,
+      var(--primary)
+    );
+
+  --mp-accent-soft:
+    color-mix(
+      in srgb,
+      var(--tertiary) 12%,
+      var(--secondary)
+    );
+
+  // Interaction
+
+  --mp-hover:
+    color-mix(
+      in srgb,
+      var(--primary) 7%,
+      var(--secondary)
+    );
+
+  --mp-active:
+    color-mix(
+      in srgb,
+      var(--tertiary) 15%,
+      var(--secondary)
+    );
+
+  // Spacing
+
+  --mp-space-xs: 0.4rem;
+  --mp-space-sm: 0.75rem;
+  --mp-space-md: 1.25rem;
+  --mp-space-lg: 2rem;
+  --mp-space-xl: 3rem;
 }
 
 // ---------------------------------------------------------
@@ -111,8 +185,8 @@ html.dark {
 
 html,
 body {
-  background: var(--secondary);
-  color: var(--primary);
+  background: var(--mp-background);
+  color: var(--mp-text);
 }
 
 body {
@@ -121,7 +195,7 @@ body {
 }
 
 // ---------------------------------------------------------
-// Typography
+// Editorial typography
 // ---------------------------------------------------------
 
 h1,
@@ -129,34 +203,28 @@ h2,
 h3,
 h4,
 h5,
-h6,
-.title,
-.topic-title {
-  font-family: $mp-font-sans;
-  color: var(--primary);
+h6 {
+  color: var(--mp-text);
+  line-height: 1.25;
 }
+
+// Large headings use Source Serif 4.
 
 h1,
-h2,
-h3 {
-  font-weight: 600;
-  line-height: 1.24;
-}
-
-// Long-form discussion content uses Source Serif.
-
-.topic-post .cooked {
+h2 {
   font-family: $mp-font-serif;
-  line-height: 1.7;
-  color: var(--primary);
+  font-weight: 450;
+  letter-spacing: -0.025em;
 }
 
-// Metadata and secondary text.
+// Smaller headings use Inter.
 
-.topic-meta-data,
-.post-info {
+h3,
+h4,
+h5,
+h6 {
   font-family: $mp-font-sans;
-  color: var(--mp-muted);
+  font-weight: 600;
 }
 
 // ---------------------------------------------------------
@@ -164,10 +232,16 @@ h3 {
 // ---------------------------------------------------------
 
 a {
-  color: var(--tertiary);
+  color: var(--mp-accent);
+  text-decoration-color: transparent;
+
+  transition:
+    color 160ms ease,
+    text-decoration-color 160ms ease;
 
   &:hover {
     color: var(--mp-accent-hover);
+    text-decoration-color: currentColor;
   }
 }
 
@@ -177,7 +251,7 @@ a {
 
 .d-header {
   background: var(--header_background);
-  border-bottom: 1px solid var(--mp-border);
+  border-bottom: 1px solid var(--mp-border-soft);
   box-shadow: none;
 }
 
@@ -185,23 +259,30 @@ a {
   font-family: $mp-font-sans;
 }
 
+.d-header .icon {
+  color: var(--header_primary);
+}
+
 // ---------------------------------------------------------
-// Navigation / sidebar
+// Sidebar
 // ---------------------------------------------------------
 
-.sidebar-wrapper,
+.sidebar-wrapper {
+  background: var(--mp-sidebar);
+  border-right: 1px solid var(--mp-border-soft);
+}
+
 .sidebar-section,
+.sidebar-section-link-wrapper,
 .menu-panel {
   font-family: $mp-font-sans;
 }
 
-.sidebar-wrapper {
-  background: var(--mp-sidebar);
-}
-
 .sidebar-section-link-wrapper {
+
   .sidebar-section-link {
     border-radius: 0;
+
     transition:
       background 160ms ease,
       color 160ms ease;
@@ -211,9 +292,56 @@ a {
     }
 
     &.active {
-      color: var(--mp-active-text);
       background: var(--mp-active);
+      color: var(--mp-text);
+      font-weight: 600;
     }
+  }
+}
+
+.sidebar-section-header {
+  color: var(--mp-text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+// ---------------------------------------------------------
+// Welcome heading
+// ---------------------------------------------------------
+
+.welcome-banner {
+
+  h1,
+  .welcome-banner__title {
+    font-family: $mp-font-serif;
+    font-weight: 450;
+    letter-spacing: -0.025em;
+    color: var(--mp-text);
+  }
+}
+
+// ---------------------------------------------------------
+// Navigation
+// ---------------------------------------------------------
+
+.nav-pills,
+.list-controls {
+  font-family: $mp-font-sans;
+}
+
+.nav-pills > li > a {
+  color: var(--mp-text-secondary);
+
+  &:hover {
+    color: var(--mp-text);
+    background: var(--mp-hover);
+  }
+
+  &.active {
+    color: var(--mp-accent);
+    border-bottom: 2px solid var(--mp-accent);
   }
 }
 
@@ -255,16 +383,84 @@ textarea,
 select {
   font-family: $mp-font-sans;
 
-  color: var(--primary);
+  color: var(--mp-text);
   background: var(--mp-surface);
+
   border: 1px solid var(--mp-border);
   border-radius: 0;
 
   &:focus {
     border-color: var(--mp-accent);
-
-    box-shadow: 0 0 0 0.2rem rgba(165, 106, 67, 0.18);
+    outline-color: var(--mp-accent);
+    box-shadow: none;
   }
+}
+
+// ---------------------------------------------------------
+// Category listing
+//
+// Treat the category listing as an editorial index,
+// not a software dashboard.
+// ---------------------------------------------------------
+
+.category-list {
+  border-color: var(--mp-border-soft);
+}
+
+.category-list tbody tr {
+  border-bottom: 1px solid var(--mp-border-soft);
+
+  transition: background 160ms ease;
+
+  &:hover {
+    background: var(--mp-hover);
+  }
+}
+
+.category-list td {
+  padding-top: 1.35rem;
+  padding-bottom: 1.35rem;
+}
+
+// Category titles
+
+.category-list .category-name,
+.category-list .category-title-link {
+  font-family: $mp-font-sans;
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--mp-text);
+}
+
+// Category descriptions
+
+.category-list .category-description,
+.category-list .category-description p {
+  font-family: $mp-font-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  font-weight: 400;
+  color: var(--mp-text-secondary);
+}
+
+// Topic counts
+
+.category-list .topics {
+  font-family: $mp-font-sans;
+  color: var(--mp-text-muted);
+  font-size: 0.85rem;
+}
+
+// Table headings
+
+.category-list th {
+  font-family: $mp-font-sans;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mp-text-muted);
 }
 
 // ---------------------------------------------------------
@@ -272,11 +468,11 @@ select {
 // ---------------------------------------------------------
 
 .topic-list {
-  border-color: var(--mp-border);
+  border-color: var(--mp-border-soft);
 }
 
 .topic-list-item {
-  border-color: var(--mp-border);
+  border-bottom: 1px solid var(--mp-border-soft);
 
   &:hover {
     background: var(--mp-hover);
@@ -284,55 +480,77 @@ select {
 }
 
 .topic-list .main-link a.title {
-  color: var(--primary);
+  font-family: $mp-font-sans;
+  font-weight: 600;
+  color: var(--mp-text);
 
   &:hover {
     color: var(--mp-accent);
   }
 }
 
-// ---------------------------------------------------------
-// Category lists
-// ---------------------------------------------------------
-
-.category-list {
-  border-color: var(--mp-border);
-}
-
-.category-list tbody tr {
-  border-color: var(--mp-border);
-}
-
-.category-list tbody tr:hover {
-  background: var(--mp-hover);
-}
-
-.category-list .category-name {
-  color: var(--primary);
-}
-
-.category-list .category-description {
-  color: var(--mp-muted);
+.topic-list .posters,
+.topic-list .views,
+.topic-list .activity {
+  font-family: $mp-font-sans;
+  color: var(--mp-text-muted);
 }
 
 // ---------------------------------------------------------
-// Posts
+// Topic pages
 // ---------------------------------------------------------
 
-.topic-post {
-  border-color: var(--mp-border);
+#topic-title {
+
+  h1,
+  .fancy-title {
+    font-family: $mp-font-serif;
+    font-weight: 450;
+    letter-spacing: -0.025em;
+    color: var(--mp-text);
+  }
 }
 
-.topic-body {
-  color: var(--primary);
+// Discussion content
+
+.topic-post .cooked {
+  font-family: $mp-font-serif;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--mp-text);
+}
+
+.topic-post .cooked p {
+  margin-bottom: 1.15em;
 }
 
 .topic-post .cooked a {
   color: var(--mp-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--mp-border);
 
   &:hover {
-    color: var(--mp-accent-hover);
+    text-decoration-color: currentColor;
   }
+}
+
+// Post metadata
+
+.topic-meta-data,
+.post-info {
+  font-family: $mp-font-sans;
+  font-size: 0.8rem;
+  color: var(--mp-text-muted);
+}
+
+// Post boundaries
+
+.topic-post {
+  border-color: var(--mp-border-soft);
+}
+
+.topic-body {
+  color: var(--mp-text);
 }
 
 // ---------------------------------------------------------
@@ -342,19 +560,43 @@ select {
 #reply-control {
   background: var(--mp-surface);
   border-top: 1px solid var(--mp-border);
+  box-shadow: none;
+}
 
-  box-shadow: 0 -8px 28px var(--mp-shadow);
+#reply-control .d-editor-input {
+  font-family: $mp-font-serif;
+  font-size: 1rem;
+  line-height: 1.65;
 }
 
 // ---------------------------------------------------------
-// Panels and menus
+// Menus and panels
 // ---------------------------------------------------------
 
 .menu-panel {
   background: var(--mp-surface);
-  border-color: var(--mp-border);
+  border: 1px solid var(--mp-border-soft);
+  box-shadow: none;
+}
 
-  box-shadow: 0 8px 24px var(--mp-shadow);
+.menu-panel .menu-links a:hover {
+  background: var(--mp-hover);
+}
+
+// ---------------------------------------------------------
+// Search
+// ---------------------------------------------------------
+
+.search-menu input,
+.search-input input {
+  background: var(--mp-surface);
+  color: var(--mp-text);
+  border-color: var(--mp-border);
+}
+
+.search-menu input::placeholder,
+.search-input input::placeholder {
+  color: var(--mp-text-muted);
 }
 
 // ---------------------------------------------------------
@@ -364,4 +606,30 @@ select {
 ::selection {
   background: var(--highlight);
   color: var(--primary);
+}
+
+// ---------------------------------------------------------
+// Responsive refinements
+// ---------------------------------------------------------
+
+@media (max-width: 767px) {
+
+  .category-list td {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .category-list .category-name {
+    font-size: 1rem;
+  }
+
+  .category-list .category-description {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .topic-post .cooked {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
 }
