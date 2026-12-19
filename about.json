@@ -21,16 +21,16 @@
       "love": "A56A43"
     },
     "Musica Pristina Dark": {
-      "primary": "F5F2ED",
-      "secondary": "242321",
-      "tertiary": "C58F68",
-      "quaternary": "A56A43",
-      "header_background": "1B1A19",
-      "header_primary": "F5F2ED",
-      "highlight": "40352D",
-      "danger": "D68B82",
-      "success": "A3B19C",
-      "love": "C58F68"
+      "primary": "D8D3CB",
+      "secondary": "302E2B",
+      "tertiary": "AE927C",
+      "quaternary": "927763",
+      "header_background": "292724",
+      "header_primary": "D8D3CB",
+      "highlight": "45413B",
+      "danger": "B87D76",
+      "success": "98A095",
+      "love": "AE927C"
     }
   }
 }
