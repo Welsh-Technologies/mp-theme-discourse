@@ -1,10 +1,11 @@
 //
 // Musica Pristina — Input Panel
-// Discourse Theme v3
+// Discourse Theme v3.1
 //
-// Editorial refinement.
-// Listening-room warmth.
-// One design language, two lighting conditions.
+// Editorial typography.
+// Neutral foundations.
+// Restrained warmth.
+// Light and Dark Mode.
 //
 
 // ---------------------------------------------------------
@@ -61,62 +62,45 @@ $mp-font-sans:
 }
 
 // ---------------------------------------------------------
-// Design tokens
+// Discourse typography
 //
-// All interface colors derive from the active Discourse
-// color palette.
+// Keep the application interface in Inter.
+// Editorial content uses Source Serif 4.
+// ---------------------------------------------------------
+
+:root {
+  --font-family: "Inter", sans-serif;
+  --heading-font-family: "Inter", sans-serif;
+}
+
+// ---------------------------------------------------------
+// Theme tokens
 //
-// This avoids hardcoded light/dark selectors and allows
-// Discourse to manage palette switching.
+// Derive colors from the active Discourse palette.
+// No custom dark-mode detection is required.
 // ---------------------------------------------------------
 
 :root {
 
-  // Typography
-
-  --font-family: "Inter", sans-serif;
-  --heading-font-family: "Inter", sans-serif;
-
-  // Surfaces
-
-  --mp-background: var(--secondary);
-
-  --mp-surface:
-    color-mix(
-      in srgb,
-      var(--secondary) 94%,
-      var(--primary)
-    );
-
-  --mp-surface-raised:
-    color-mix(
-      in srgb,
-      var(--secondary) 88%,
-      var(--primary)
-    );
-
-  --mp-sidebar:
-    color-mix(
-      in srgb,
-      var(--secondary) 92%,
-      var(--primary)
-    );
-
-  // Text
+  // Primary text
 
   --mp-text: var(--primary);
+
+  // Secondary text
 
   --mp-text-secondary:
     color-mix(
       in srgb,
-      var(--primary) 76%,
+      var(--primary) 78%,
       var(--secondary)
     );
+
+  // Muted text
 
   --mp-text-muted:
     color-mix(
       in srgb,
-      var(--primary) 62%,
+      var(--primary) 60%,
       var(--secondary)
     );
 
@@ -125,7 +109,7 @@ $mp-font-sans:
   --mp-border:
     color-mix(
       in srgb,
-      var(--primary) 18%,
+      var(--primary) 17%,
       var(--secondary)
     );
 
@@ -136,179 +120,45 @@ $mp-font-sans:
       var(--secondary)
     );
 
-  // Brand accents
+  // Subtle hover background
 
-  --mp-accent: var(--tertiary);
-
-  --mp-accent-hover:
+  --mp-hover:
     color-mix(
       in srgb,
-      var(--tertiary) 78%,
-      var(--primary)
+      var(--primary) 6%,
+      var(--secondary)
     );
 
-  --mp-accent-soft:
+  // Selected navigation
+
+  --mp-selected:
     color-mix(
       in srgb,
       var(--tertiary) 12%,
       var(--secondary)
     );
 
-  // Interaction
+  // Brand accent
 
-  --mp-hover:
-    color-mix(
-      in srgb,
-      var(--primary) 7%,
-      var(--secondary)
-    );
-
-  --mp-active:
-    color-mix(
-      in srgb,
-      var(--tertiary) 15%,
-      var(--secondary)
-    );
-
-  // Spacing
-
-  --mp-space-xs: 0.4rem;
-  --mp-space-sm: 0.75rem;
-  --mp-space-md: 1.25rem;
-  --mp-space-lg: 2rem;
-  --mp-space-xl: 3rem;
-}
-
-// ---------------------------------------------------------
-// Foundation
-// ---------------------------------------------------------
-
-html,
-body {
-  background: var(--mp-background);
-  color: var(--mp-text);
-}
-
-body {
-  font-family: $mp-font-sans;
-  line-height: 1.6;
-}
-
-// ---------------------------------------------------------
-// Editorial typography
-// ---------------------------------------------------------
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  color: var(--mp-text);
-  line-height: 1.25;
-}
-
-// Large headings use Source Serif 4.
-
-h1,
-h2 {
-  font-family: $mp-font-serif;
-  font-weight: 450;
-  letter-spacing: -0.025em;
-}
-
-// Smaller headings use Inter.
-
-h3,
-h4,
-h5,
-h6 {
-  font-family: $mp-font-sans;
-  font-weight: 600;
-}
-
-// ---------------------------------------------------------
-// Links
-// ---------------------------------------------------------
-
-a {
-  color: var(--mp-accent);
-  text-decoration-color: transparent;
-
-  transition:
-    color 160ms ease,
-    text-decoration-color 160ms ease;
-
-  &:hover {
-    color: var(--mp-accent-hover);
-    text-decoration-color: currentColor;
-  }
+  --mp-accent: var(--tertiary);
 }
 
 // ---------------------------------------------------------
 // Header
+//
+// Let Discourse manage header colors.
+// Only refine the visual treatment.
 // ---------------------------------------------------------
 
 .d-header {
-  background: var(--header_background);
-  border-bottom: 1px solid var(--mp-border-soft);
   box-shadow: none;
-}
-
-.d-header .header-buttons {
-  font-family: $mp-font-sans;
-}
-
-.d-header .icon {
-  color: var(--header_primary);
+  border-bottom: 1px solid var(--mp-border-soft);
 }
 
 // ---------------------------------------------------------
-// Sidebar
-// ---------------------------------------------------------
-
-.sidebar-wrapper {
-  background: var(--mp-sidebar);
-  border-right: 1px solid var(--mp-border-soft);
-}
-
-.sidebar-section,
-.sidebar-section-link-wrapper,
-.menu-panel {
-  font-family: $mp-font-sans;
-}
-
-.sidebar-section-link-wrapper {
-
-  .sidebar-section-link {
-    border-radius: 0;
-
-    transition:
-      background 160ms ease,
-      color 160ms ease;
-
-    &:hover {
-      background: var(--mp-hover);
-    }
-
-    &.active {
-      background: var(--mp-active);
-      color: var(--mp-text);
-      font-weight: 600;
-    }
-  }
-}
-
-.sidebar-section-header {
-  color: var(--mp-text-muted);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-// ---------------------------------------------------------
-// Welcome heading
+// Welcome banner
+//
+// Editorial focal point.
 // ---------------------------------------------------------
 
 .welcome-banner {
@@ -317,99 +167,46 @@ a {
   .welcome-banner__title {
     font-family: $mp-font-serif;
     font-weight: 450;
+    font-size: clamp(1.8rem, 2.5vw, 2.5rem);
+    line-height: 1.2;
     letter-spacing: -0.025em;
     color: var(--mp-text);
   }
 }
 
 // ---------------------------------------------------------
-// Navigation
+// Forum navigation
+//
+// Keep native Discourse behavior.
+// Add restrained editorial styling.
 // ---------------------------------------------------------
 
-.nav-pills,
 .list-controls {
   font-family: $mp-font-sans;
 }
 
 .nav-pills > li > a {
-  color: var(--mp-text-secondary);
-
-  &:hover {
-    color: var(--mp-text);
-    background: var(--mp-hover);
-  }
-
-  &.active {
-    color: var(--mp-accent);
-    border-bottom: 2px solid var(--mp-accent);
-  }
-}
-
-// ---------------------------------------------------------
-// Buttons
-// ---------------------------------------------------------
-
-.btn {
   font-family: $mp-font-sans;
-  font-weight: 600;
-  border-radius: 0;
-  box-shadow: none;
-
-  transition:
-    background 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease;
+  font-weight: 500;
 }
 
-.btn-primary {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--secondary);
-
-  &:hover,
-  &:focus {
-    background: var(--mp-accent);
-    border-color: var(--mp-accent);
-    color: var(--secondary);
-  }
-}
-
-// ---------------------------------------------------------
-// Forms
-// ---------------------------------------------------------
-
-input,
-textarea,
-select {
-  font-family: $mp-font-sans;
-
-  color: var(--mp-text);
-  background: var(--mp-surface);
-
-  border: 1px solid var(--mp-border);
-  border-radius: 0;
-
-  &:focus {
-    border-color: var(--mp-accent);
-    outline-color: var(--mp-accent);
-    box-shadow: none;
-  }
+.nav-pills > li > a.active {
+  color: var(--mp-accent);
+  border-bottom: 2px solid var(--mp-accent);
 }
 
 // ---------------------------------------------------------
 // Category listing
 //
-// Treat the category listing as an editorial index,
-// not a software dashboard.
+// Editorial index rather than dashboard cards.
 // ---------------------------------------------------------
 
 .category-list {
-  border-color: var(--mp-border-soft);
+  border-color: var(--mp-border);
 }
 
 .category-list tbody tr {
   border-bottom: 1px solid var(--mp-border-soft);
-
   transition: background 160ms ease;
 
   &:hover {
@@ -422,7 +219,7 @@ select {
   padding-bottom: 1.35rem;
 }
 
-// Category titles
+// Category names
 
 .category-list .category-name,
 .category-list .category-title-link {
@@ -438,7 +235,7 @@ select {
 .category-list .category-description,
 .category-list .category-description p {
   font-family: $mp-font-serif;
-  font-size: 1rem;
+  font-size: 1.025rem;
   line-height: 1.65;
   font-weight: 400;
   color: var(--mp-text-secondary);
@@ -448,8 +245,8 @@ select {
 
 .category-list .topics {
   font-family: $mp-font-sans;
-  color: var(--mp-text-muted);
   font-size: 0.85rem;
+  color: var(--mp-text-muted);
 }
 
 // Table headings
@@ -468,7 +265,7 @@ select {
 // ---------------------------------------------------------
 
 .topic-list {
-  border-color: var(--mp-border-soft);
+  border-color: var(--mp-border);
 }
 
 .topic-list-item {
@@ -489,6 +286,8 @@ select {
   }
 }
 
+// Topic metadata
+
 .topic-list .posters,
 .topic-list .views,
 .topic-list .activity {
@@ -497,7 +296,9 @@ select {
 }
 
 // ---------------------------------------------------------
-// Topic pages
+// Topic title
+//
+// Bring the editorial character into discussions.
 // ---------------------------------------------------------
 
 #topic-title {
@@ -507,11 +308,16 @@ select {
     font-family: $mp-font-serif;
     font-weight: 450;
     letter-spacing: -0.025em;
+    line-height: 1.25;
     color: var(--mp-text);
   }
 }
 
+// ---------------------------------------------------------
 // Discussion content
+//
+// Comfortable, book-like reading experience.
+// ---------------------------------------------------------
 
 .topic-post .cooked {
   font-family: $mp-font-serif;
@@ -524,17 +330,18 @@ select {
   margin-bottom: 1.15em;
 }
 
+// Links inside discussions
+
 .topic-post .cooked a {
   color: var(--mp-accent);
   text-decoration: underline;
-  text-decoration-color: var(--mp-border);
-
-  &:hover {
-    text-decoration-color: currentColor;
-  }
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
 }
 
+// ---------------------------------------------------------
 // Post metadata
+// ---------------------------------------------------------
 
 .topic-meta-data,
 .post-info {
@@ -543,25 +350,20 @@ select {
   color: var(--mp-text-muted);
 }
 
+// ---------------------------------------------------------
 // Post boundaries
+// ---------------------------------------------------------
 
 .topic-post {
   border-color: var(--mp-border-soft);
 }
 
-.topic-body {
-  color: var(--mp-text);
-}
-
 // ---------------------------------------------------------
 // Composer
+//
+// Preserve Discourse's native controls.
+// Only customize the writing experience.
 // ---------------------------------------------------------
-
-#reply-control {
-  background: var(--mp-surface);
-  border-top: 1px solid var(--mp-border);
-  box-shadow: none;
-}
 
 #reply-control .d-editor-input {
   font-family: $mp-font-serif;
@@ -570,46 +372,7 @@ select {
 }
 
 // ---------------------------------------------------------
-// Menus and panels
-// ---------------------------------------------------------
-
-.menu-panel {
-  background: var(--mp-surface);
-  border: 1px solid var(--mp-border-soft);
-  box-shadow: none;
-}
-
-.menu-panel .menu-links a:hover {
-  background: var(--mp-hover);
-}
-
-// ---------------------------------------------------------
-// Search
-// ---------------------------------------------------------
-
-.search-menu input,
-.search-input input {
-  background: var(--mp-surface);
-  color: var(--mp-text);
-  border-color: var(--mp-border);
-}
-
-.search-menu input::placeholder,
-.search-input input::placeholder {
-  color: var(--mp-text-muted);
-}
-
-// ---------------------------------------------------------
-// Selection
-// ---------------------------------------------------------
-
-::selection {
-  background: var(--highlight);
-  color: var(--primary);
-}
-
-// ---------------------------------------------------------
-// Responsive refinements
+// Responsive typography
 // ---------------------------------------------------------
 
 @media (max-width: 767px) {
