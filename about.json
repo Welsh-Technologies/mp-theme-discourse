@@ -9,28 +9,28 @@
   },
   "color_schemes": {
     "Musica Pristina": {
-      "primary": "1A1A1A",
+      "primary": "252522",
       "secondary": "FAF8F4",
-      "tertiary": "78482E",
+      "tertiary": "93603F",
       "quaternary": "A56A43",
       "header_background": "FAF8F4",
-      "header_primary": "1A1A1A",
+      "header_primary": "252522",
       "highlight": "F1E3D8",
       "danger": "8B3F36",
       "success": "5E675A",
       "love": "A56A43"
     },
     "Musica Pristina Dark": {
-      "primary": "E8E4DE",
-      "secondary": "1A1A1A",
-      "tertiary": "C99670",
+      "primary": "EDEBE5",
+      "secondary": "191B1A",
+      "tertiary": "D0A17D",
       "quaternary": "A56A43",
-      "header_background": "242424",
-      "header_primary": "E8E4DE",
-      "highlight": "45352B",
+      "header_background": "222522",
+      "header_primary": "EDEBE5",
+      "highlight": "45382F",
       "danger": "D68B82",
       "success": "A3B19C",
-      "love": "C99670"
+      "love": "D0A17D"
     }
   }
 }

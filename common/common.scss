@@ -1,34 +1,29 @@
 //
 // Musica Pristina — Input Panel
-// Discourse Theme
+// Discourse Theme v2
+//
+// Warm editorial design
+// Light and Dark Mode support
 //
 
 // ---------------------------------------------------------
 // Brand palette
 // ---------------------------------------------------------
 
-$mp-ink: #1a1a1a;
-$mp-silent-white: #faf8f4;
 $mp-copper: #a56a43;
 $mp-copper-dark: #78482e;
-$mp-copper-light: #f1e3d8;
 
 $mp-archive-green: #5e675a;
 $mp-green-dark: #41483e;
-$mp-green-light: #e5e9e2;
 
-$mp-listening-gray: #8b8b8b;
-$mp-soft-ink: #45433f;
+$mp-font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 
-$mp-paper: #f3efe8;
-$mp-stone: #ded8ce;
-$mp-line: #d7d1c8;
-
-$mp-danger: #8b3f36;
-
-// ---------------------------------------------------------
-// Typography
-// ---------------------------------------------------------
+$mp-font-sans:
+  "Inter",
+  -apple-system,
+  BlinkMacSystemFont,
+  "Segoe UI",
+  sans-serif;
 
 // ---------------------------------------------------------
 // Fonts
@@ -66,29 +61,48 @@ $mp-danger: #8b3f36;
   font-display: swap;
 }
 
-$mp-font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-
-$mp-font-sans:
-  "Inter",
-  -apple-system,
-  BlinkMacSystemFont,
-  "Segoe UI",
-  sans-serif;
-
 // ---------------------------------------------------------
-// Discourse typography
+// Theme surface tokens
+//
+// Defaults are Light Mode.
+// Dark Mode overrides are applied through the
+// active Discourse palette.
 // ---------------------------------------------------------
 
 :root {
-  --font-family:
-    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mp-surface: #ffffff;
+  --mp-sidebar: #f0ece5;
+  --mp-border: #ddd8cf;
+  --mp-muted: #686761;
+  --mp-hover: #f3efe8;
+  --mp-active: #e5e9e2;
+  --mp-active-text: #41483e;
+  --mp-accent: #93603f;
+  --mp-accent-hover: #78482e;
+  --mp-shadow: rgba(26, 26, 26, 0.06);
 
-  --heading-font-family:
-    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family: "Inter", sans-serif;
+  --heading-font-family: "Inter", sans-serif;
 }
 
-.topic-post .cooked {
-  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+// Dark palette overrides.
+//
+// Discourse adds the color scheme identifier to the
+// document. We also support the dark color-scheme
+// attribute used by Discourse installations.
+
+html[data-color-scheme="dark"],
+html.dark {
+  --mp-surface: #292d29;
+  --mp-sidebar: #222522;
+  --mp-border: #424640;
+  --mp-muted: #b5b5ac;
+  --mp-hover: #343934;
+  --mp-active: #39443b;
+  --mp-active-text: #d4e0d0;
+  --mp-accent: #d0a17d;
+  --mp-accent-hover: #e2b896;
+  --mp-shadow: rgba(0, 0, 0, 0.18);
 }
 
 // ---------------------------------------------------------
@@ -102,12 +116,12 @@ body {
 }
 
 body {
-  font-family: $mp-font-serif;
+  font-family: $mp-font-sans;
   line-height: 1.6;
 }
 
 // ---------------------------------------------------------
-// Typography hierarchy
+// Typography
 // ---------------------------------------------------------
 
 h1,
@@ -129,6 +143,22 @@ h3 {
   line-height: 1.24;
 }
 
+// Long-form discussion content uses Source Serif.
+
+.topic-post .cooked {
+  font-family: $mp-font-serif;
+  line-height: 1.7;
+  color: var(--primary);
+}
+
+// Metadata and secondary text.
+
+.topic-meta-data,
+.post-info {
+  font-family: $mp-font-sans;
+  color: var(--mp-muted);
+}
+
 // ---------------------------------------------------------
 // Links
 // ---------------------------------------------------------
@@ -137,7 +167,7 @@ a {
   color: var(--tertiary);
 
   &:hover {
-    color: var(--primary);
+    color: var(--mp-accent-hover);
   }
 }
 
@@ -147,7 +177,7 @@ a {
 
 .d-header {
   background: var(--header_background);
-  border-bottom: 1px solid var(--highlight);
+  border-bottom: 1px solid var(--mp-border);
   box-shadow: none;
 }
 
@@ -156,7 +186,7 @@ a {
 }
 
 // ---------------------------------------------------------
-// Navigation / application chrome
+// Navigation / sidebar
 // ---------------------------------------------------------
 
 .sidebar-wrapper,
@@ -165,17 +195,24 @@ a {
   font-family: $mp-font-sans;
 }
 
+.sidebar-wrapper {
+  background: var(--mp-sidebar);
+}
+
 .sidebar-section-link-wrapper {
   .sidebar-section-link {
     border-radius: 0;
+    transition:
+      background 160ms ease,
+      color 160ms ease;
 
     &:hover {
-      background: $mp-paper;
+      background: var(--mp-hover);
     }
 
     &.active {
-      color: $mp-green-dark;
-      background: $mp-green-light;
+      color: var(--mp-active-text);
+      background: var(--mp-active);
     }
   }
 }
@@ -189,18 +226,23 @@ a {
   font-weight: 600;
   border-radius: 0;
   box-shadow: none;
-  transition: all 160ms ease;
+
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
 }
 
 .btn-primary {
-  background: $mp-ink;
-  border-color: $mp-ink;
-  color: $mp-silent-white;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--secondary);
 
   &:hover,
   &:focus {
-    background: $mp-copper-dark;
-    border-color: $mp-copper-dark;
+    background: var(--mp-accent);
+    border-color: var(--mp-accent);
+    color: var(--secondary);
   }
 }
 
@@ -212,13 +254,15 @@ input,
 textarea,
 select {
   font-family: $mp-font-sans;
-  color: $mp-ink;
-  background: $mp-silent-white;
-  border-color: $mp-line;
+
+  color: var(--primary);
+  background: var(--mp-surface);
+  border: 1px solid var(--mp-border);
   border-radius: 0;
 
   &:focus {
-    border-color: $mp-copper;
+    border-color: var(--mp-accent);
+
     box-shadow: 0 0 0 0.2rem rgba(165, 106, 67, 0.18);
   }
 }
@@ -228,23 +272,47 @@ select {
 // ---------------------------------------------------------
 
 .topic-list {
-  border-color: $mp-line;
+  border-color: var(--mp-border);
 }
 
 .topic-list-item {
-  border-color: $mp-line;
+  border-color: var(--mp-border);
 
   &:hover {
-    background: rgba(165, 106, 67, 0.045);
+    background: var(--mp-hover);
   }
 }
 
 .topic-list .main-link a.title {
-  color: $mp-ink;
+  color: var(--primary);
 
   &:hover {
-    color: $mp-copper-dark;
+    color: var(--mp-accent);
   }
+}
+
+// ---------------------------------------------------------
+// Category lists
+// ---------------------------------------------------------
+
+.category-list {
+  border-color: var(--mp-border);
+}
+
+.category-list tbody tr {
+  border-color: var(--mp-border);
+}
+
+.category-list tbody tr:hover {
+  background: var(--mp-hover);
+}
+
+.category-list .category-name {
+  color: var(--primary);
+}
+
+.category-list .category-description {
+  color: var(--mp-muted);
 }
 
 // ---------------------------------------------------------
@@ -252,17 +320,19 @@ select {
 // ---------------------------------------------------------
 
 .topic-post {
-  border-color: $mp-line;
+  border-color: var(--mp-border);
 }
 
 .topic-body {
-  color: $mp-ink;
+  color: var(--primary);
 }
 
-.topic-meta-data,
-.post-info {
-  font-family: $mp-font-sans;
-  color: $mp-listening-gray;
+.topic-post .cooked a {
+  color: var(--mp-accent);
+
+  &:hover {
+    color: var(--mp-accent-hover);
+  }
 }
 
 // ---------------------------------------------------------
@@ -270,9 +340,21 @@ select {
 // ---------------------------------------------------------
 
 #reply-control {
-  background: $mp-silent-white;
-  border-top: 1px solid $mp-line;
-  box-shadow: 0 -8px 28px rgba(26, 26, 26, 0.05);
+  background: var(--mp-surface);
+  border-top: 1px solid var(--mp-border);
+
+  box-shadow: 0 -8px 28px var(--mp-shadow);
+}
+
+// ---------------------------------------------------------
+// Panels and menus
+// ---------------------------------------------------------
+
+.menu-panel {
+  background: var(--mp-surface);
+  border-color: var(--mp-border);
+
+  box-shadow: 0 8px 24px var(--mp-shadow);
 }
 
 // ---------------------------------------------------------
@@ -280,6 +362,6 @@ select {
 // ---------------------------------------------------------
 
 ::selection {
-  background: $mp-copper-light;
-  color: $mp-ink;
+  background: var(--highlight);
+  color: var(--primary);
 }
